@@ -126,7 +126,7 @@ app.component("dashboard-page", {
                         <goal-progress-card
                                 @navigate="$emit('navigate', $event)">
                         </goal-progress-card>
-                    
+                   
                     </div>
 
                 </div>
