@@ -58,19 +58,13 @@
                 @close-sidebar="closeSidebar">
 
             <!-- Dashboard page -->
-            <dashboard-page
-                    v-if="currentPage === 'dashboard'"
-                    :user="auth.user"
-                    @navigate="navigate">
-            </dashboard-page>
-
+            <dashboard-page v-if="currentPage === 'dashboard'" :user="auth.user" @navigate="navigate"></dashboard-page>
             <!-- Activities page -->
-            <activities-page v-else-if="currentPage === 'activities'">
-            </activities-page>
-
+            <activities-page v-else-if="currentPage === 'activities'"></activities-page>
             <!-- Goals page -->
-            <goals-page v-else-if="currentPage === 'goals'">
-            </goals-page>
+            <goals-page v-else-if="currentPage === 'goals'"></goals-page>
+            <!-- Challenges page -->
+            <challenges-page v-else-if="currentPage === 'challenges'"></challenges-page>
 
             <!-- Temporary page placeholders -->
             <div v-else class="card shadow-sm mt-4">
@@ -101,6 +95,7 @@
 <script src="js/services/dashboard-service.js"></script>
 <script src="js/services/activity-service.js"></script>
 <script src="js/services/goal-service.js"></script>
+<script src="js/services/challenge-service.js"></script>
 
 <!-- Shared state -->
 <script src="js/state/auth-state.js"></script>
@@ -120,6 +115,11 @@
 <script src="components/goal-progress-card.js"></script>
 <script src="components/goal-card.js"></script>
 <script src="components/goal-form-modal.js"></script>
+<script src="components/challenge-card.js"></script>
+<script src="components/challenge-form-modal.js"></script>
+<script src="components/challenge-participants.js"></script>
+<script src="components/challenge-leaderboard.js"></script>
+<script src="components/challenge-details-modal.js"></script>
 
 <!-- Views -->
 <script src="views/register-page.js"></script>
@@ -127,6 +127,8 @@
 <script src="views/dashboard-page.js"></script>
 <script src="views/activities-page.js"></script>
 <script src="views/goals-page.js"></script>
+<script src="views/challenges-page.js"></script>
+
 
 <!-- Mount application -->
 <script src="js/main.js"></script>
