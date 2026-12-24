@@ -357,3 +357,266 @@ h1, h2, h3 {
     }
 
 }
+
+/* Dashboard  */
+
+.dashboard-heading h2 {
+    color: #243746;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    font-size: 14px;
+}
+
+/* Statistics cards */
+
+.stat-card {
+    height: 100%;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+/* Statistics card colours */
+
+.stat-icon-green {
+    background-color: #e1f3e9;
+    color: #198754;
+}
+
+.stat-icon-orange {
+    background-color: #fff0df;
+    color: #dc7625;
+}
+
+.stat-icon-blue {
+    background-color: #e5edff;
+    color: #2563eb;
+}
+
+.stat-icon-purple {
+    background-color: #f0e7fc;
+    color: #8254bf;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-value {
+    color: #243746;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-description {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 575.98px) {
+
+    .dashboard-heading h2 {
+        font-size: 22px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+
+}
+
+/* Dashboard panels */
+
+.dashboard-panel {
+    height: 100%;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.dashboard-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-panel-title {
+    color: #243746;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dashboard-panel-description {
+    color: #6c757d;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Activity chart */
+
+.chart-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-filters .form-select {
+    width: auto;
+    font-size: 13px;
+    color: #43556a;
+}
+
+.activity-chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+/* Responsive chart */
+
+@media (max-width: 575.98px) {
+
+    .dashboard-panel {
+        padding: 16px;
+    }
+
+    .chart-filters {
+        width: 100%;
+    }
+
+    .chart-filters .form-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .activity-chart-container {
+        height: 240px;
+    }
+
+}
+
+/* Dashboard goal progress */
+
+.goal-progress-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.goal-progress-item:first-child {
+    padding-top: 0;
+}
+
+.goal-progress-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.goal-progress-title {
+    color: #243746;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.goal-progress-percentage {
+    color: #198754;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.goal-progress-bar {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+}
+
+.goal-progress-bar .progress-bar {
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.goal-progress-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+/* Empty goal state */
+
+.goal-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 260px;
+    padding: 20px;
+}
+
+.goal-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background-color: #e1f3e9;
+    color: #198754;
+    font-size: 28px;
+}
+
+.goal-empty-state h6 {
+    color: #243746;
+    font-weight: 600;
+}
+
+.goal-empty-state p {
+    max-width: 230px;
+}

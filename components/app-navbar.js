@@ -10,7 +10,7 @@ app.component("app-navbar", {
                         aria-label="Toggle navigation menu"
                         aria-controls="app-sidebar"
                         :aria-expanded="sidebarOpen"
-                        @click="$emit('toggle-sidebar')">            
+                        @click="$emit('toggle-sidebar')">      
                     <i class="fa-solid fa-bars"></i>       
                 </button>
 
