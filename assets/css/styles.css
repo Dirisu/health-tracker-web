@@ -1,0 +1,52 @@
+body {
+    background-color: #f5f7fa;
+    font-family: Arial, sans-serif;
+    color: #212529;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+[v-cloak] {
+    display: none;
+}
+
+/* Authentication pages */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.auth-card .form-control {
+    padding: 11px 12px;
+    border-radius: 6px;
+}
+
+.auth-card .btn {
+    padding: 11px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.auth-card .form-label {
+    font-weight: 500;
+}
+
+.form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+}

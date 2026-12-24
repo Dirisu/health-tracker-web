@@ -1,0 +1,88 @@
+const app = Vue.createApp({
+
+    data() {
+        return {
+            appName: "Health Tracker",
+            auth: authState,
+            currentPage: "login",
+            loggingOut: false,
+            logoutError: ""
+        };
+    },
+
+    async mounted() {
+
+        await this.auth.initialize();
+
+        if (this.auth.isAuthenticated) {
+            this.currentPage = "dashboard";
+        }
+
+    },
+
+    watch: {
+
+        "auth.isAuthenticated"(isAuthenticated) {
+
+            if (!isAuthenticated) {
+                this.currentPage = "login";
+            }
+
+        }
+
+    },
+
+    methods: {
+
+        navigate(page) {
+
+            const publicPages = ["login", "register"];
+
+            if (!this.auth.isAuthenticated &&
+                !publicPages.includes(page)) {
+
+                this.currentPage = "login";
+                return;
+            }
+
+            if (this.auth.isAuthenticated &&
+                publicPages.includes(page)) {
+
+                this.currentPage = "dashboard";
+                return;
+            }
+
+            this.currentPage = page;
+        },
+
+        async logout() {
+
+            if (this.loggingOut) {
+                return;
+            }
+
+            this.loggingOut = true;
+            this.logoutError = "";
+
+            try {
+
+                await this.auth.logout();
+
+                this.navigate("login");
+
+            } catch (error) {
+
+                this.logoutError =
+                    error.response?.data?.message ||
+                    "Unable to log out. Please try again.";
+
+            } finally {
+
+                this.loggingOut = false;
+
+            }
+        }
+
+    }
+
+});
