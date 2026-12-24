@@ -68,6 +68,10 @@
             <activities-page v-else-if="currentPage === 'activities'">
             </activities-page>
 
+            <!-- Goals page -->
+            <goals-page v-else-if="currentPage === 'goals'">
+            </goals-page>
+
             <!-- Temporary page placeholders -->
             <div v-else class="card shadow-sm mt-4">
                 <div class="card-body">
@@ -96,6 +100,7 @@
 <script src="js/services/auth-service.js"></script>
 <script src="js/services/dashboard-service.js"></script>
 <script src="js/services/activity-service.js"></script>
+<script src="js/services/goal-service.js"></script>
 
 <!-- Shared state -->
 <script src="js/state/auth-state.js"></script>
@@ -109,16 +114,19 @@
 <script src="components/app-layout.js"></script>
 <script src="components/stat-card.js"></script>
 <script src="components/activity-chart.js"></script>
-<script src="components/goal-progress-card.js"></script>
 <script src="components/activity-table.js"></script>
 <script src="components/activity-form-modal.js"></script>
 <script src="components/confirmation-modal.js"></script>
+<script src="components/goal-progress-card.js"></script>
+<script src="components/goal-card.js"></script>
+<script src="components/goal-form-modal.js"></script>
 
 <!-- Views -->
 <script src="views/register-page.js"></script>
 <script src="views/login-page.js"></script>
 <script src="views/dashboard-page.js"></script>
 <script src="views/activities-page.js"></script>
+<script src="views/goals-page.js"></script>
 
 <!-- Mount application -->
 <script src="js/main.js"></script>
