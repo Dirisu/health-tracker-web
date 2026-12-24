@@ -6,7 +6,8 @@ const app = Vue.createApp({
             auth: authState,
             currentPage: "login",
             loggingOut: false,
-            logoutError: ""
+            logoutError: "",
+            sidebarOpen: false
         };
     },
 
@@ -21,20 +22,29 @@ const app = Vue.createApp({
     },
 
     watch: {
-
         "auth.isAuthenticated"(isAuthenticated) {
 
             if (!isAuthenticated) {
                 this.currentPage = "login";
+                this.closeSidebar();
             }
 
         }
-
     },
 
     methods: {
 
+        toggleSidebar() {
+            this.sidebarOpen = !this.sidebarOpen;
+        },
+
+        closeSidebar() {
+            this.sidebarOpen = false;
+        },
+
         navigate(page) {
+
+            this.closeSidebar();
 
             const publicPages = ["login", "register"];
 
