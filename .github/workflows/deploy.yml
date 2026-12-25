@@ -46,7 +46,7 @@ jobs:
             oc new-build \
               --binary \
               --strategy=source \
-              --image-stream=openshift/nginx:1.24 \
+              --image-stream=openshift/nginx:1.24-ubi9 \
               --name=health-tracker-web
           fi
 
