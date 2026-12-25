@@ -13,13 +13,6 @@ app.component("goals-page", {
                 </button>
             </div>
 
-            <!-- Success message -->
-            <div v-if="successMessage" class="alert alert-success alert-dismissible" role="status">
-                <i class="fa-solid fa-circle-check me-2"></i>
-                {{ successMessage }}
-                <button type="button" class="btn-close" aria-label="Close" @click="successMessage = ''"></button>
-            </div>
-
             <!-- Loading state -->
             <div v-if="loading" class="text-center py-5">
                 <div class="spinner-border text-success" role="status"></div>
@@ -169,7 +162,6 @@ app.component("goals-page", {
             errorMessage: "",
             formError: "",
             deleteError: "",
-            successMessage: "",
             searchQuery: "",
             statusFilter: "all",
             sortBy: "newest"
@@ -205,6 +197,7 @@ app.component("goals-page", {
         // Search and filter goals
         filteredGoals() {
             const query = this.searchQuery.trim().toLowerCase();
+
             return this.goals.filter(item => {
                 const matchesSearch = item.goal.title.toLowerCase().includes(query);
                 const matchesStatus = this.statusFilter === "all" || item.progress.status === this.statusFilter;
@@ -215,6 +208,7 @@ app.component("goals-page", {
         // Sort filtered goals
         sortedGoals() {
             const goals = [...this.filteredGoals];
+
             switch (this.sortBy) {
                 case "oldest":
                     return goals.sort((a, b) => new Date(a.goal.startDate) - new Date(b.goal.startDate));
@@ -242,8 +236,10 @@ app.component("goals-page", {
         async loadGoals() {
             this.loading = true;
             this.errorMessage = "";
+
             try {
                 const goals = await goalService.getAll();
+
                 this.goals = await Promise.all(
                     goals.map(async goal => ({
                         goal,
@@ -267,18 +263,18 @@ app.component("goals-page", {
         // Open goal creation form
         openGoalForm() {
             if (this.loading || this.saving || this.deleting || this.errorMessage) return;
+
             this.selectedGoal = null;
             this.formError = "";
-            this.successMessage = "";
             this.$refs.goalForm.open();
         },
 
         // Open goal editing form
         openEditForm(goal) {
             if (this.loading || this.saving || this.deleting || this.errorMessage) return;
+
             this.selectedGoal = goal;
             this.formError = "";
-            this.successMessage = "";
             this.$refs.goalForm.open(goal);
         },
 
@@ -291,9 +287,9 @@ app.component("goals-page", {
         // Save a new or existing goal
         async saveGoal(goal) {
             if (this.saving || this.deleting) return;
+
             this.saving = true;
             this.formError = "";
-            this.successMessage = "";
 
             const editing = this.isEditing;
             let savedGoal;
@@ -307,6 +303,7 @@ app.component("goals-page", {
             } catch (error) {
                 this.formError = error.response?.data?.message ||
                     (editing ? "Unable to update goal. Please try again." : "Unable to create goal. Please try again.");
+
                 this.saving = false;
                 return;
             }
@@ -337,7 +334,8 @@ app.component("goals-page", {
                 this.saving = false;
             }
 
-            this.successMessage = editing ? "Goal updated successfully." : "Goal created successfully.";
+            toastState.success(editing ? "Goal updated successfully." : "Goal created successfully.");
+
             await this.$nextTick();
             this.$refs.goalForm?.close();
         },
@@ -350,16 +348,18 @@ app.component("goals-page", {
         // Update an existing goal
         async updateGoal(goal) {
             const goalId = this.selectedGoal.id;
+
             await goalService.update(goalId, goal);
+
             return {id: goalId};
         },
 
         // Open delete confirmation
         openDeleteConfirmation(goal) {
             if (this.loading || this.saving || this.deleting || this.errorMessage) return;
+
             this.goalToDelete = goal;
             this.deleteError = "";
-            this.successMessage = "";
             this.$refs.deleteConfirmation.open();
         },
 
@@ -372,21 +372,22 @@ app.component("goals-page", {
         // Delete goal
         async deleteGoal() {
             if (this.deleting || this.saving || !this.goalToDelete) return;
+
             this.deleting = true;
             this.deleteError = "";
-            this.successMessage = "";
 
             const goalId = this.goalToDelete.id;
 
             try {
                 await goalService.delete(goalId);
+
                 this.goals = this.goals.filter(item => item.goal.id !== goalId);
 
                 if (this.goals.length === 0) {
                     this.clearFilters();
                 }
 
-                this.successMessage = "Goal deleted successfully.";
+                toastState.success("Goal deleted successfully.");
             } catch (error) {
                 this.deleteError = error.response?.data?.message || "Unable to delete goal. Please try again.";
                 return;

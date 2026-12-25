@@ -1,4 +1,3 @@
-
 app.component("challenges-page", {
     template: `
         <div class="challenges-page">
@@ -8,19 +7,9 @@ app.component("challenges-page", {
                     <h2 class="fw-bold">Community Challenges</h2>
                     <p class="text-muted mb-0">Challenge yourself, compete with others and achieve your fitness targets.</p>
                 </div>
-                <button type="button" ref="createChallengeButton" class="btn btn-success" :disabled="isProcessing || !!errorMessage" @click="openCreateChallenge"><i class="fa-solid fa-plus me-2"></i> Create challenge</button>
-            </div>
-
-            <!-- Success message -->
-            <div v-if="successMessage" class="alert alert-success alert-dismissible" role="alert">
-                <i class="fa-solid fa-circle-check me-2"></i> {{ successMessage }}
-                <button type="button" class="btn-close" aria-label="Close" @click="successMessage = ''"></button>
-            </div>
-
-            <!-- Participation error message -->
-            <div v-if="participationError" class="alert alert-danger alert-dismissible" role="alert">
-                <i class="fa-solid fa-circle-exclamation me-2"></i> {{ participationError }}
-                <button type="button" class="btn-close" aria-label="Close" @click="participationError = ''"></button>
+                <button type="button" ref="createChallengeButton" class="btn btn-success" :disabled="isProcessing || !!errorMessage" @click="openCreateChallenge">
+                    <i class="fa-solid fa-plus me-2"></i> Create challenge
+                </button>
             </div>
 
             <!-- Loading state -->
@@ -32,7 +21,9 @@ app.component("challenges-page", {
             <!-- Error state -->
             <div v-else-if="errorMessage" class="alert alert-danger" role="alert">
                 <p>{{ errorMessage }}</p>
-                <button type="button" class="btn btn-outline-danger btn-sm" @click="loadChallenges"><i class="fa-solid fa-rotate-right me-2"></i> Try again</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" @click="loadChallenges">
+                    <i class="fa-solid fa-rotate-right me-2"></i> Try again
+                </button>
             </div>
 
             <!-- Challenges content -->
@@ -65,13 +56,19 @@ app.component("challenges-page", {
                     <!-- Challenge tabs -->
                     <ul class="nav nav-pills flex-wrap gap-2 border-bottom pb-3 mb-4">
                         <li class="nav-item">
-                            <button type="button" class="btn btn-sm" :class="activeTab === 'all' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'all'" @click="activeTab = 'all'"><i class="fa-solid fa-trophy me-1"></i> All Challenges ({{ totalChallenges }})</button>
+                            <button type="button" class="btn btn-sm" :class="activeTab === 'all' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'all'" @click="activeTab = 'all'">
+                                <i class="fa-solid fa-trophy me-1"></i> All Challenges ({{ totalChallenges }})
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button type="button" class="btn btn-sm" :class="activeTab === 'joined' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'joined'" @click="activeTab = 'joined'"><i class="fa-solid fa-users me-1"></i> Joined Challenges ({{ totalJoinedChallenges }})</button>
+                            <button type="button" class="btn btn-sm" :class="activeTab === 'joined' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'joined'" @click="activeTab = 'joined'">
+                                <i class="fa-solid fa-users me-1"></i> Joined Challenges ({{ totalJoinedChallenges }})
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button type="button" class="btn btn-sm" :class="activeTab === 'created' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'created'" @click="activeTab = 'created'"><i class="fa-solid fa-flag me-1"></i> My Challenges ({{ myChallenges }})</button>
+                            <button type="button" class="btn btn-sm" :class="activeTab === 'created' ? 'btn-success' : 'btn-light'" :aria-pressed="activeTab === 'created'" @click="activeTab = 'created'">
+                                <i class="fa-solid fa-flag me-1"></i> My Challenges ({{ myChallenges }})
+                            </button>
                         </li>
                     </ul>
 
@@ -80,7 +77,9 @@ app.component("challenges-page", {
                         <div class="col-12 col-xl-4">
                             <label for="challengeSearch" class="form-label small fw-medium">Search challenges</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                                <span class="input-group-text bg-white">
+                                    <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                                </span>
                                 <input type="search" id="challengeSearch" class="form-control" placeholder="Search challenges..." v-model="searchQuery">
                             </div>
                         </div>
@@ -112,7 +111,9 @@ app.component("challenges-page", {
                             </select>
                         </div>
                         <div class="col-4 col-xl-2">
-                            <button type="button" class="btn btn-outline-secondary w-100" :disabled="!hasActiveFilters" @click="clearFilters"><i class="fa-solid fa-filter-circle-xmark me-1"></i> Clear</button>
+                            <button type="button" class="btn btn-outline-secondary w-100" :disabled="!hasActiveFilters" @click="clearFilters">
+                                <i class="fa-solid fa-filter-circle-xmark me-1"></i> Clear
+                            </button>
                         </div>
                     </div>
 
@@ -135,7 +136,18 @@ app.component("challenges-page", {
                     <!-- Responsive challenge cards -->
                     <div v-else class="row g-3">
                         <div v-for="challenge in sortedChallenges" :key="challenge.id" class="col-12 col-lg-6 col-xxl-4">
-                            <challenge-card :challenge="challenge" :joined="isJoined(challenge.id)" :is-owner="challenge.createdBy === currentUserId" :status-label="getChallengeStatus(challenge)" :processing="isProcessing" @join="joinChallenge" @leave="openLeaveChallenge" @edit="openEditChallenge" @delete="openDeleteChallenge" @details="openChallengeDetails"></challenge-card>
+                            <challenge-card
+                                :challenge="challenge"
+                                :joined="isJoined(challenge.id)"
+                                :is-owner="challenge.createdBy === currentUserId"
+                                :status-label="getChallengeStatus(challenge)"
+                                :processing="isProcessing"
+                                @join="joinChallenge"
+                                @leave="openLeaveChallenge"
+                                @edit="openEditChallenge"
+                                @delete="openDeleteChallenge"
+                                @details="openChallengeDetails">
+                            </challenge-card>
                         </div>
                     </div>
 
@@ -228,30 +240,33 @@ app.component("challenges-page", {
             selectedChallenge: null,
             challengeToDelete: null,
             challengeToLeave: null,
+
             // Feedback messages
             errorMessage: "",
             formError: "",
             deleteError: "",
-            participationError: "",
             leaveError: "",
-            successMessage: "",
+
             // Search, filter and sort
             activeTab: "all",
             searchQuery: "",
             statusFilter: "all",
             typeFilter: "all",
             sortBy: "newest",
+
             // Challenge details
             selectedChallengeDetails: null,
             challengeProgress: null,
             detailsLoading: false,
             detailsError: "",
             detailsRequestId: 0,
+
             // Challenge participants
             challengeParticipants: [],
             participantsLoading: false,
             participantsError: "",
             participantsLoaded: false,
+
             // Challenge leaderboard
             challengeLeaderboard: [],
             leaderboardLoading: false,
@@ -304,14 +319,18 @@ app.component("challenges-page", {
         // Search and filter challenges within the selected tab
         filteredChallenges() {
             const query = this.searchQuery.trim().toLowerCase();
+
             return this.visibleChallenges.filter(challenge => {
                 const matchesSearch = !query ||
                     challenge.title.toLowerCase().includes(query) ||
                     (challenge.description || "").toLowerCase().includes(query);
+
                 const matchesStatus = this.statusFilter === "all" ||
                     this.getChallengeStatus(challenge) === this.statusFilter;
+
                 const matchesType = this.typeFilter === "all" ||
                     challenge.challengeType === this.typeFilter;
+
                 return matchesSearch && matchesStatus && matchesType;
             });
         },
@@ -319,6 +338,7 @@ app.component("challenges-page", {
         // Sort filtered challenges
         sortedChallenges() {
             const challenges = [...this.filteredChallenges];
+
             switch (this.sortBy) {
                 case "oldest":
                     return challenges.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
@@ -358,12 +378,14 @@ app.component("challenges-page", {
         // Delete confirmation message
         deleteConfirmationMessage() {
             if (!this.challengeToDelete) return "";
+
             return `Are you sure you want to delete "${this.challengeToDelete.title}"? This action cannot be undone.`;
         },
 
         // Leave confirmation message
         leaveConfirmationMessage() {
             if (!this.challengeToLeave) return "";
+
             return `Are you sure you want to leave "${this.challengeToLeave.title}"? Your participation in this challenge will end.`;
         },
 
@@ -386,6 +408,7 @@ app.component("challenges-page", {
             const participantNames = new Map(
                 this.challengeLeaderboard.map(entry => [entry.userId, entry.name])
             );
+
             return this.challengeParticipants.map(participant => ({
                 ...participant,
                 name: participantNames.get(participant.userId) ||
@@ -408,11 +431,13 @@ app.component("challenges-page", {
         async loadChallenges() {
             this.loading = true;
             this.errorMessage = "";
+
             try {
                 const [challenges, joinedChallenges] = await Promise.all([
                     challengeService.getAll(),
                     challengeService.getJoined()
                 ]);
+
                 this.challenges = challenges;
                 this.joinedChallenges = joinedChallenges;
             } catch (error) {
@@ -426,31 +451,34 @@ app.component("challenges-page", {
         // Open challenge creation modal
         openCreateChallenge() {
             if (this.isProcessing) return;
+
             this.selectedChallenge = null;
             this.formError = "";
-            this.successMessage = "";
             this.$refs.challengeFormModal.open();
         },
 
         // Open challenge editing modal
         openEditChallenge(challenge) {
             if (this.isProcessing) return;
+
             if (challenge.createdBy !== this.currentUserId ||
                 this.getChallengeStatus(challenge) !== "Upcoming") return;
+
             this.selectedChallenge = challenge;
             this.formError = "";
-            this.successMessage = "";
             this.$refs.challengeFormModal.open(challenge);
         },
 
         // Create or update a community challenge
         async saveChallenge(challenge) {
             if (this.isProcessing) return;
+
             this.saving = true;
             this.formError = "";
-            this.successMessage = "";
+
             const isEditing = this.selectedChallenge !== null;
             const challengeId = this.selectedChallenge?.id;
+
             try {
                 if (isEditing) {
                     await challengeService.update(challengeId, challenge);
@@ -462,6 +490,7 @@ app.component("challenges-page", {
                 this.formError = error.response?.data?.message ||
                     (isEditing ? "Unable to update challenge. Please try again." :
                         "Unable to create challenge. Please try again.");
+
                 this.saving = false;
                 return;
             }
@@ -470,9 +499,11 @@ app.component("challenges-page", {
             try {
                 if (isEditing) {
                     const updatedChallenge = await challengeService.getById(challengeId);
+
                     this.challenges = this.challenges.map(item =>
                         item.id === challengeId ? updatedChallenge : item
                     );
+
                     this.joinedChallenges = this.joinedChallenges.map(item =>
                         item.id === challengeId ? updatedChallenge : item
                     );
@@ -482,11 +513,14 @@ app.component("challenges-page", {
             } finally {
                 this.saving = false;
             }
+
             this.activeTab = "created";
             this.clearFilters();
-            this.successMessage = isEditing ?
+
+            toastState.success(isEditing ?
                 "Challenge updated successfully." :
-                "Challenge created successfully.";
+                "Challenge created successfully.");
+
             await this.$nextTick();
             this.$refs.challengeFormModal.close();
         },
@@ -500,29 +534,35 @@ app.component("challenges-page", {
         // Open challenge deletion confirmation
         openDeleteChallenge(challenge) {
             if (this.isProcessing) return;
+
             if (challenge.createdBy !== this.currentUserId ||
                 this.getChallengeStatus(challenge) !== "Upcoming") return;
+
             this.challengeToDelete = challenge;
             this.deleteError = "";
-            this.successMessage = "";
             this.$refs.deleteChallengeModal.open();
         },
 
         // Delete a community challenge
         async deleteChallenge() {
             if (this.isProcessing || !this.challengeToDelete) return;
+
             this.deleting = true;
             this.deleteError = "";
-            this.successMessage = "";
+
             const challengeId = this.challengeToDelete.id;
+
             try {
                 await challengeService.delete(challengeId);
+
                 this.challenges = this.challenges.filter(challenge => challenge.id !== challengeId);
                 this.joinedChallenges = this.joinedChallenges.filter(challenge => challenge.id !== challengeId);
+
                 if (this.visibleChallenges.length === 0) {
                     this.clearFilters();
                 }
-                this.successMessage = "Challenge deleted successfully.";
+
+                toastState.success("Challenge deleted successfully.");
             } catch (error) {
                 this.deleteError = error.response?.data?.message ||
                     "Unable to delete challenge. Please try again.";
@@ -530,6 +570,7 @@ app.component("challenges-page", {
             } finally {
                 this.deleting = false;
             }
+
             await this.$nextTick();
             this.$refs.deleteChallengeModal.close();
             this.$refs.createChallengeButton?.focus();
@@ -545,16 +586,18 @@ app.component("challenges-page", {
         async joinChallenge(challenge) {
             if (this.isProcessing || this.isJoined(challenge.id)) return;
             if (this.getChallengeStatus(challenge) === "Ended") return;
+
             this.joining = true;
-            this.participationError = "";
-            this.successMessage = "";
+
             try {
                 await challengeService.join(challenge.id);
+
                 this.joinedChallenges.push(challenge);
-                this.successMessage = "Challenge joined successfully.";
+
+                toastState.success("Challenge joined successfully.");
             } catch (error) {
-                this.participationError = error.response?.data?.message ||
-                    "Unable to join challenge. Please try again.";
+                toastState.error(error.response?.data?.message ||
+                    "Unable to join challenge. Please try again.");
             } finally {
                 this.joining = false;
             }
@@ -564,27 +607,31 @@ app.component("challenges-page", {
         openLeaveChallenge(challenge) {
             if (this.isProcessing || !this.isJoined(challenge.id)) return;
             if (this.getChallengeStatus(challenge) === "Ended") return;
+
             this.challengeToLeave = challenge;
             this.leaveError = "";
-            this.participationError = "";
-            this.successMessage = "";
             this.$refs.leaveChallengeModal.open();
         },
 
         // Leave a community challenge
         async leaveChallenge() {
             if (this.isProcessing || !this.challengeToLeave) return;
+
             this.leaving = true;
             this.leaveError = "";
-            this.successMessage = "";
+
             const challengeId = this.challengeToLeave.id;
+
             try {
                 await challengeService.leave(challengeId);
+
                 this.joinedChallenges = this.joinedChallenges.filter(challenge => challenge.id !== challengeId);
+
                 if (this.visibleChallenges.length === 0) {
                     this.clearFilters();
                 }
-                this.successMessage = "Challenge left successfully.";
+
+                toastState.success("Challenge left successfully.");
             } catch (error) {
                 this.leaveError = error.response?.data?.message ||
                     "Unable to leave challenge. Please try again.";
@@ -592,6 +639,7 @@ app.component("challenges-page", {
             } finally {
                 this.leaving = false;
             }
+
             await this.$nextTick();
             this.$refs.leaveChallengeModal.close();
             this.$refs.createChallengeButton?.focus();
@@ -606,6 +654,7 @@ app.component("challenges-page", {
         // Open challenge details modal
         openChallengeDetails(challenge) {
             if (this.isProcessing) return;
+
             this.resetChallengeDetails();
             this.selectedChallengeDetails = challenge;
             this.detailsLoading = true;
@@ -616,22 +665,31 @@ app.component("challenges-page", {
         // Load challenge information and personal progress
         async loadChallengeDetails() {
             if (!this.selectedChallengeDetails) return;
+
             const challengeId = this.selectedChallengeDetails.id;
             const requestId = ++this.detailsRequestId;
+
             this.detailsLoading = true;
             this.detailsError = "";
             this.challengeProgress = null;
+
             try {
                 const challenge = await challengeService.getById(challengeId);
+
                 if (requestId !== this.detailsRequestId) return;
+
                 this.selectedChallengeDetails = challenge;
+
                 if (this.isJoined(challengeId)) {
                     const progress = await challengeService.getProgress(challengeId);
+
                     if (requestId !== this.detailsRequestId) return;
+
                     this.challengeProgress = progress;
                 }
             } catch (error) {
                 if (requestId !== this.detailsRequestId) return;
+
                 this.detailsError = error.response?.data?.message ||
                     "Unable to load challenge details. Please try again.";
             } finally {
@@ -644,6 +702,7 @@ app.component("challenges-page", {
         // Handle challenge details tab navigation
         async handleDetailsTabChanged(tab) {
             if (!this.selectedChallengeDetails) return;
+
             switch (tab) {
                 case "participants":
                     await Promise.all([
@@ -662,17 +721,23 @@ app.component("challenges-page", {
             if (!this.selectedChallengeDetails ||
                 this.participantsLoading ||
                 this.participantsLoaded) return;
+
             const challengeId = this.selectedChallengeDetails.id;
             const requestId = this.detailsRequestId;
+
             this.participantsLoading = true;
             this.participantsError = "";
+
             try {
                 const participants = await challengeService.getParticipants(challengeId);
+
                 if (requestId !== this.detailsRequestId) return;
+
                 this.challengeParticipants = participants;
                 this.participantsLoaded = true;
             } catch (error) {
                 if (requestId !== this.detailsRequestId) return;
+
                 this.participantsError = error.response?.data?.message ||
                     "Unable to load challenge participants. Please try again.";
             } finally {
@@ -687,17 +752,23 @@ app.component("challenges-page", {
             if (!this.selectedChallengeDetails ||
                 this.leaderboardLoading ||
                 this.leaderboardLoaded) return;
+
             const challengeId = this.selectedChallengeDetails.id;
             const requestId = this.detailsRequestId;
+
             this.leaderboardLoading = true;
             this.leaderboardError = "";
+
             try {
                 const leaderboard = await challengeService.getLeaderboard(challengeId);
+
                 if (requestId !== this.detailsRequestId) return;
+
                 this.challengeLeaderboard = leaderboard;
                 this.leaderboardLoaded = true;
             } catch (error) {
                 if (requestId !== this.detailsRequestId) return;
+
                 this.leaderboardError = error.response?.data?.message ||
                     "Unable to load challenge leaderboard. Please try again.";
             } finally {
@@ -734,8 +805,10 @@ app.component("challenges-page", {
             const now = new Date();
             const startDate = new Date(challenge.startDate);
             const endDate = new Date(challenge.endDate);
+
             if (now < startDate) return "Upcoming";
             if (now > endDate) return "Ended";
+
             return "Active";
         },
 

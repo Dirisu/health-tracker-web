@@ -9,7 +9,6 @@ const app = Vue.createApp({
             sidebarOpen: false
         };
     },
-
     async mounted() {
         await this.auth.initialize();
 
@@ -17,15 +16,15 @@ const app = Vue.createApp({
             this.currentPage = "dashboard";
         }
     },
-
     beforeUnmount() {
         notificationState.reset();
+        toastState.clear();
     },
-
     watch: {
         "auth.isAuthenticated"(isAuthenticated) {
             this.currentPage = isAuthenticated ? "dashboard" : "login";
             this.closeSidebar();
+            toastState.clear();
 
             if (isAuthenticated) {
                 notificationState.startPolling();
@@ -34,7 +33,6 @@ const app = Vue.createApp({
             }
         }
     },
-
     methods: {
         toggleSidebar() {
             this.sidebarOpen = !this.sidebarOpen;

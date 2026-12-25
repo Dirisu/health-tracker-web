@@ -23,26 +23,21 @@
 <body>
 
 <div id="app" v-cloak>
+    <!-- Global toast notifications -->
+    <toast-container></toast-container>
 
     <!-- Session initialization -->
-    <div v-if="!auth.initialized" class="text-center py-5">
-        <div class="spinner-border text-success"></div>
-        <p class="text-muted mt-3">Checking session...</p>
+    <div v-if="!auth.initialized" class="text-center py-5" role="status">
+        <div class="spinner-border text-success" aria-hidden="true"></div>
+        <p class="text-muted mt-3 mb-0">Checking session...</p>
     </div>
 
     <template v-else>
-
         <!-- Login page -->
-        <login-page
-                v-if="!auth.isAuthenticated && currentPage !== 'register'"
-                @navigate="navigate">
-        </login-page>
+        <login-page v-if="!auth.isAuthenticated && currentPage !== 'register'" @navigate="navigate"></login-page>
 
         <!-- Registration page -->
-        <register-page
-                v-else-if="!auth.isAuthenticated && currentPage === 'register'"
-                @navigate="navigate">
-        </register-page>
+        <register-page v-else-if="!auth.isAuthenticated && currentPage === 'register'" @navigate="navigate"></register-page>
 
         <!-- Authenticated application -->
         <app-layout
@@ -59,22 +54,29 @@
 
             <!-- Dashboard page -->
             <dashboard-page v-if="currentPage === 'dashboard'" :user="auth.user" @navigate="navigate"></dashboard-page>
+
             <!-- Activities page -->
             <activities-page v-else-if="currentPage === 'activities'"></activities-page>
+
             <!-- Goals page -->
             <goals-page v-else-if="currentPage === 'goals'"></goals-page>
+
             <!-- Challenges page -->
             <challenges-page v-else-if="currentPage === 'challenges'"></challenges-page>
+
             <!-- Notifications page -->
             <notifications-page v-else-if="currentPage === 'notifications'"></notifications-page>
+
             <!-- Profile page -->
             <profile-page v-else-if="currentPage === 'profile'"></profile-page>
 
-            <!-- Temporary page placeholders -->
-            <div v-else class="card shadow-sm mt-4">
-                <div class="card-body">
-                    <h5 class="text-capitalize">{{ currentPage }}</h5>
-                    <p class="text-muted mb-0">This page will be implemented soon.</p>
+            <!-- Unknown page -->
+            <div v-else class="card shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="fa-solid fa-circle-exclamation text-warning fs-2 mb-3" aria-hidden="true"></i>
+                    <h5>Page not found</h5>
+                    <p class="text-muted">The requested page is unavailable.</p>
+                    <button type="button" class="btn btn-success" @click="navigate('dashboard')">Return to dashboard</button>
                 </div>
             </div>
         </app-layout>
@@ -106,6 +108,7 @@
 <!-- Shared state -->
 <script src="js/state/auth-state.js"></script>
 <script src="js/state/notification-state.js"></script>
+<script src="js/state/toast-state.js"></script>
 
 <!-- Vue application -->
 <script src="js/app.js"></script>
@@ -114,6 +117,7 @@
 <script src="components/app-sidebar.js"></script>
 <script src="components/app-navbar.js"></script>
 <script src="components/app-layout.js"></script>
+<script src="components/app-toast.js"></script>
 <script src="components/stat-card.js"></script>
 <script src="components/activity-chart.js"></script>
 <script src="components/activity-table.js"></script>

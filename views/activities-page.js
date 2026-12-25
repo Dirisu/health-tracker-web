@@ -27,28 +27,6 @@ app.component("activities-page", {
                 </div>
             </div>
 
-            <!-- Success message -->
-            <div v-if="successMessage" class="alert alert-success alert-dismissible" role="status">
-                <i class="fa-solid fa-circle-check me-2"></i>
-                {{ successMessage }}
-                <button type="button"
-                        class="btn-close"
-                        aria-label="Close"
-                        @click="successMessage = ''">
-                </button>
-            </div>
-
-            <!-- Export error message -->
-            <div v-if="exportError" class="alert alert-danger alert-dismissible" role="alert">
-                <i class="fa-solid fa-circle-exclamation me-2"></i>
-                {{ exportError }}
-                <button type="button"
-                        class="btn-close"
-                        aria-label="Close"
-                        @click="exportError = ''">
-                </button>
-            </div>
-
             <!-- Loading state -->
             <div v-if="loading" class="text-center py-5">
                 <div class="spinner-border text-success" role="status"></div>
@@ -58,9 +36,7 @@ app.component("activities-page", {
             <!-- Error state -->
             <div v-else-if="errorMessage" class="alert alert-danger" role="alert">
                 <p>{{ errorMessage }}</p>
-                <button type="button"
-                        class="btn btn-outline-danger btn-sm"
-                        @click="loadActivities">
+                <button type="button" class="btn btn-outline-danger btn-sm" @click="loadActivities">
                     <i class="fa-solid fa-rotate-right me-2"></i>
                     Try again
                 </button>
@@ -71,30 +47,27 @@ app.component("activities-page", {
                 <!-- Summary cards -->
                 <div class="row g-3">
                     <div class="col-12 col-md-4">
-                        <stat-card
-                            label="Total activities"
-                            :value="totalActivities"
-                            description="Activities recorded"
-                            icon="fa-solid fa-person-running"
-                            color="green">
+                        <stat-card label="Total activities"
+                                   :value="totalActivities"
+                                   description="Activities recorded"
+                                   icon="fa-solid fa-person-running"
+                                   color="green">
                         </stat-card>
                     </div>
                     <div class="col-12 col-md-4">
-                        <stat-card
-                            label="Total calories"
-                            :value="totalCalories"
-                            description="Total kcal burned"
-                            icon="fa-solid fa-fire"
-                            color="orange">
+                        <stat-card label="Total calories"
+                                   :value="totalCalories"
+                                   description="Total kcal burned"
+                                   icon="fa-solid fa-fire"
+                                   color="orange">
                         </stat-card>
                     </div>
                     <div class="col-12 col-md-4">
-                        <stat-card
-                            label="Total duration"
-                            :value="totalDuration"
-                            description="Minutes of activity"
-                            icon="fa-solid fa-clock"
-                            color="blue">
+                        <stat-card label="Total duration"
+                                   :value="totalDuration"
+                                   description="Minutes of activity"
+                                   icon="fa-solid fa-clock"
+                                   color="blue">
                         </stat-card>
                     </div>
                 </div>
@@ -141,9 +114,7 @@ app.component("activities-page", {
                         </div>
                         <h6 class="fw-semibold">No matching activities</h6>
                         <p class="text-muted small">Try a different search term.</p>
-                        <button type="button"
-                                class="btn btn-outline-success btn-sm"
-                                @click="searchQuery = ''">
+                        <button type="button" class="btn btn-outline-success btn-sm" @click="searchQuery = ''">
                             Clear search
                         </button>
                     </div>
@@ -200,8 +171,6 @@ app.component("activities-page", {
             errorMessage: "",
             formError: "",
             deleteError: "",
-            exportError: "",
-            successMessage: "",
             searchQuery: "",
             sortBy: "newest"
         };
@@ -211,36 +180,30 @@ app.component("activities-page", {
         isEditing() {
             return this.selectedActivity !== null;
         },
-
         deleteHeading() {
             return this.activityToDelete
                 ? "Delete " + this.activityToDelete.description + "?"
                 : "Delete activity?";
         },
-
         totalActivities() {
             return this.activities.length;
         },
-
         totalCalories() {
             return this.activities.reduce(
                 (total, activity) => total + activity.calories, 0
             );
         },
-
         totalDuration() {
             return this.activities.reduce(
                 (total, activity) => total + activity.duration, 0
             );
         },
-
         filteredActivities() {
             const query = this.searchQuery.trim().toLowerCase();
             return this.activities.filter(activity =>
                 activity.description.toLowerCase().includes(query)
             );
         },
-
         sortedActivities() {
             const activities = [...this.filteredActivities];
 
@@ -289,8 +252,6 @@ app.component("activities-page", {
 
             this.selectedActivity = null;
             this.formError = "";
-            this.successMessage = "";
-            this.exportError = "";
             this.$refs.activityForm.open();
         },
 
@@ -299,8 +260,6 @@ app.component("activities-page", {
 
             this.selectedActivity = activity;
             this.formError = "";
-            this.successMessage = "";
-            this.exportError = "";
             this.$refs.activityForm.open(activity);
         },
 
@@ -315,7 +274,6 @@ app.component("activities-page", {
 
             this.saving = true;
             this.formError = "";
-            this.successMessage = "";
 
             const editing = this.isEditing;
 
@@ -347,7 +305,8 @@ app.component("activities-page", {
             this.activities.push(createdActivity);
             this.searchQuery = "";
             this.sortBy = "newest";
-            this.successMessage = "Activity added successfully.";
+
+            toastState.success("Activity added successfully.");
         },
 
         // Update activity
@@ -362,7 +321,7 @@ app.component("activities-page", {
                     : existingActivity
             );
 
-            this.successMessage = "Activity updated successfully.";
+            toastState.success("Activity updated successfully.");
         },
 
         // Open delete confirmation
@@ -371,8 +330,6 @@ app.component("activities-page", {
 
             this.activityToDelete = activity;
             this.deleteError = "";
-            this.successMessage = "";
-            this.exportError = "";
             this.$refs.deleteConfirmation.open();
         },
 
@@ -387,7 +344,6 @@ app.component("activities-page", {
 
             this.deleting = true;
             this.deleteError = "";
-            this.successMessage = "";
 
             const activityId = this.activityToDelete.id;
 
@@ -403,7 +359,7 @@ app.component("activities-page", {
                     this.sortBy = "newest";
                 }
 
-                this.successMessage = "Activity deleted successfully.";
+                toastState.success("Activity deleted successfully.");
             } catch (error) {
                 this.deleteError =
                     error.response?.data?.message ||
@@ -424,8 +380,6 @@ app.component("activities-page", {
                 this.deleting || this.errorMessage || this.activities.length === 0) return;
 
             this.exporting = true;
-            this.exportError = "";
-            this.successMessage = "";
 
             let url = null;
             let link = null;
@@ -447,9 +401,9 @@ app.component("activities-page", {
                 document.body.appendChild(link);
                 link.click();
 
-                this.successMessage = "Activity export download started.";
+                toastState.info("Activity export download started.");
             } catch (error) {
-                this.exportError = "Unable to export activities. Please try again.";
+                toastState.error("Unable to export activities. Please try again.");
             } finally {
                 link?.remove();
 

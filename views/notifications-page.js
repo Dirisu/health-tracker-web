@@ -7,18 +7,6 @@ app.component("notifications-page", {
                 <p class="text-muted mb-0">Stay updated with your goals and community challenges.</p>
             </div>
 
-            <!-- Success message -->
-            <div v-if="successMessage" class="alert alert-success alert-dismissible" role="status">
-                {{ successMessage }}
-                <button type="button" class="btn-close" aria-label="Close" @click="successMessage = ''"></button>
-            </div>
-
-            <!-- Action error -->
-            <div v-if="actionError" class="alert alert-danger alert-dismissible" role="alert">
-                {{ actionError }}
-                <button type="button" class="btn-close" aria-label="Close" @click="actionError = ''"></button>
-            </div>
-
             <!-- Loading state -->
             <div v-if="loading" class="text-center py-5">
                 <div class="spinner-border text-success" role="status"></div>
@@ -92,7 +80,14 @@ app.component("notifications-page", {
 
                     <!-- Notification list -->
                     <div v-if="filteredNotifications.length > 0" :key="activeTab" class="list-group list-group-flush">
-                        <notification-item v-for="notification in filteredNotifications" :key="notification.id" :notification="notification" :processing="isProcessing" @mark-read="markNotificationAsRead" @delete="openDeleteNotification"></notification-item>
+                        <notification-item
+                            v-for="notification in filteredNotifications"
+                            :key="notification.id"
+                            :notification="notification"
+                            :processing="isProcessing"
+                            @mark-read="markNotificationAsRead"
+                            @delete="openDeleteNotification">
+                        </notification-item>
                     </div>
 
                     <!-- Notification count -->
@@ -129,9 +124,7 @@ app.component("notifications-page", {
             deleting: false,
             notificationToDelete: null,
             errorMessage: "",
-            actionError: "",
             deleteError: "",
-            successMessage: "",
             activeTab: "all"
         };
     },
@@ -151,6 +144,7 @@ app.component("notifications-page", {
         },
         todayNotifications() {
             const today = new Date().toISOString().slice(0, 10);
+
             return this.notifications.filter(notification => notification.notificationDate === today).length;
         },
         filteredNotifications() {
@@ -184,9 +178,7 @@ app.component("notifications-page", {
             }
         },
         deleteConfirmationMessage() {
-            if (!this.notificationToDelete) {
-                return "";
-            }
+            if (!this.notificationToDelete) return "";
 
             return `Are you sure you want to delete "${this.notificationToDelete.title}"? This action cannot be undone.`;
         }
@@ -197,12 +189,14 @@ app.component("notifications-page", {
     },
 
     methods: {
+        // Load notifications
         async loadNotifications() {
             this.loading = true;
             this.errorMessage = "";
 
             try {
                 this.notifications = await notificationService.getAll();
+
                 notificationState.setUnreadCount(this.unreadNotifications);
             } catch (error) {
                 this.errorMessage = error.response?.data?.message || "Unable to load notifications. Please try again.";
@@ -211,14 +205,11 @@ app.component("notifications-page", {
             }
         },
 
+        // Mark an individual notification as read
         async markNotificationAsRead(notification) {
-            if (this.isProcessing || notification.isRead) {
-                return;
-            }
+            if (this.isProcessing || notification.isRead) return;
 
             this.markingRead = true;
-            this.actionError = "";
-            this.successMessage = "";
 
             try {
                 await notificationService.markAsRead(notification.id);
@@ -230,22 +221,19 @@ app.component("notifications-page", {
                 );
 
                 notificationState.setUnreadCount(this.unreadNotifications);
-                this.successMessage = "Notification marked as read.";
+                toastState.success("Notification marked as read.");
             } catch (error) {
-                this.actionError = error.response?.data?.message || "Unable to mark notification as read. Please try again.";
+                toastState.error(error.response?.data?.message || "Unable to mark notification as read. Please try again.");
             } finally {
                 this.markingRead = false;
             }
         },
 
+        // Mark all notifications as read
         async markAllNotificationsAsRead() {
-            if (this.isProcessing || this.unreadNotifications === 0) {
-                return;
-            }
+            if (this.isProcessing || this.unreadNotifications === 0) return;
 
             this.markingAllRead = true;
-            this.actionError = "";
-            this.successMessage = "";
 
             try {
                 await notificationService.markAllAsRead();
@@ -256,34 +244,29 @@ app.component("notifications-page", {
                 }));
 
                 notificationState.setUnreadCount(this.unreadNotifications);
-                this.successMessage = "All notifications marked as read.";
+                toastState.success("All notifications marked as read.");
             } catch (error) {
-                this.actionError = error.response?.data?.message || "Unable to mark all notifications as read. Please try again.";
+                toastState.error(error.response?.data?.message || "Unable to mark all notifications as read. Please try again.");
             } finally {
                 this.markingAllRead = false;
             }
         },
 
+        // Open delete confirmation
         openDeleteNotification(notification) {
-            if (this.isProcessing) {
-                return;
-            }
+            if (this.isProcessing) return;
 
             this.notificationToDelete = notification;
             this.deleteError = "";
-            this.actionError = "";
-            this.successMessage = "";
             this.$refs.deleteNotificationModal.open();
         },
 
+        // Delete notification
         async deleteNotification() {
-            if (this.isProcessing || !this.notificationToDelete) {
-                return;
-            }
+            if (this.isProcessing || !this.notificationToDelete) return;
 
             this.deleting = true;
             this.deleteError = "";
-            this.successMessage = "";
 
             const notificationId = this.notificationToDelete.id;
 
@@ -295,7 +278,7 @@ app.component("notifications-page", {
                 );
 
                 notificationState.setUnreadCount(this.unreadNotifications);
-                this.successMessage = "Notification deleted successfully.";
+                toastState.success("Notification deleted successfully.");
             } catch (error) {
                 this.deleteError = error.response?.data?.message || "Unable to delete notification. Please try again.";
                 return;
@@ -307,6 +290,7 @@ app.component("notifications-page", {
             this.$refs.deleteNotificationModal?.close();
         },
 
+        // Reset delete confirmation state
         handleDeleteClosed() {
             this.notificationToDelete = null;
             this.deleteError = "";
