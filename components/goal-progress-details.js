@@ -239,9 +239,8 @@ app.component("goal-progress-details", {
                 },
                 {
                     label: "Days remaining",
-                    value: this.formatValue(
-                        progress.remainingDays,
-                        "days"
+                    value: this.formatRemainingTime(
+                        progress.remainingDays
                     )
                 },
                 {
@@ -400,6 +399,36 @@ app.component("goal-progress-details", {
                     this.loading = false;
                 }
             }
+        },
+
+        formatRemainingTime(value) {
+            if (!Number.isFinite(value)) {
+                return "Not available";
+            }
+
+            if (value <= 0) {
+                return "0 days";
+            }
+
+            if (value < 1 / 24) {
+                return "Less than 1 hour";
+            }
+
+            const totalHours = Math.round(value * 24);
+            const days = Math.floor(totalHours / 24);
+            const hours = totalHours % 24;
+
+            const parts = [];
+
+            if (days > 0) {
+                parts.push(`${days} ${days === 1 ? "day" : "days"}`);
+            }
+
+            if (hours > 0) {
+                parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
+            }
+
+            return parts.join(", ");
         },
 
         formatValue(value, unit = "") {
