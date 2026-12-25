@@ -7,12 +7,6 @@ app.component("profile-page", {
                 <p class="text-muted mb-0">View and manage your personal information.</p>
             </div>
 
-            <!-- Success message -->
-            <div v-if="successMessage" class="alert alert-success alert-dismissible" role="status">
-                {{ successMessage }}
-                <button type="button" class="btn-close" aria-label="Close" @click="successMessage = ''"></button>
-            </div>
-
             <!-- Loading state -->
             <div v-if="loading" class="text-center py-5">
                 <div class="spinner-border text-success" role="status"></div>
@@ -53,6 +47,7 @@ app.component("profile-page", {
                             <i class="fa-solid fa-pen me-1"></i> Edit profile
                         </button>
                     </div>
+
                     <div class="row g-4">
                         <div class="col-12 col-md-6">
                             <p class="text-muted small mb-1">Full name</p>
@@ -69,6 +64,7 @@ app.component("profile-page", {
                 <div class="dashboard-panel">
                     <h5 class="fw-bold text-danger mb-1">Danger zone</h5>
                     <p class="text-muted small mb-4">Manage permanent actions associated with your account.</p>
+
                     <div class="border border-danger-subtle rounded-3 p-3">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                             <div>
@@ -119,8 +115,7 @@ app.component("profile-page", {
             accountDeleted: false,
             errorMessage: "",
             formError: "",
-            deleteError: "",
-            successMessage: ""
+            deleteError: ""
         };
     },
 
@@ -129,9 +124,7 @@ app.component("profile-page", {
             return this.loading || this.updating || this.deleting || this.accountDeleted;
         },
         userInitials() {
-            if (!this.profile?.name) {
-                return "";
-            }
+            if (!this.profile?.name) return "";
 
             return this.profile.name
                 .trim()
@@ -148,6 +141,7 @@ app.component("profile-page", {
     },
 
     methods: {
+        // Load user profile
         async loadProfile() {
             this.loading = true;
             this.errorMessage = "";
@@ -160,23 +154,21 @@ app.component("profile-page", {
                 this.loading = false;
             }
         },
+
+        // Open profile form
         openEditProfile() {
-            if (this.isProcessing || !this.profile) {
-                return;
-            }
+            if (this.isProcessing || !this.profile) return;
 
             this.formError = "";
-            this.successMessage = "";
             this.$refs.profileFormModal.open(this.profile);
         },
+
+        // Update profile
         async updateProfile(user) {
-            if (this.isProcessing || !this.profile) {
-                return;
-            }
+            if (this.isProcessing || !this.profile) return;
 
             this.updating = true;
             this.formError = "";
-            this.successMessage = "";
 
             try {
                 await userService.update(this.profile.id, user);
@@ -187,7 +179,7 @@ app.component("profile-page", {
                 };
 
                 authState.updateUser(this.profile);
-                this.successMessage = "Profile updated successfully.";
+                toastState.success("Profile updated successfully.");
             } catch (error) {
                 this.formError = error.response?.data?.message || "Unable to update your profile. Please try again.";
                 return;
@@ -198,28 +190,30 @@ app.component("profile-page", {
             await this.$nextTick();
             this.$refs.profileFormModal?.close();
         },
+
+        // Reset profile form
         handleFormClosed() {
             this.formError = "";
         },
+
+        // Open account deletion confirmation
         openDeleteAccount() {
-            if (this.isProcessing || !this.profile) {
-                return;
-            }
+            if (this.isProcessing || !this.profile) return;
 
             this.deleteError = "";
-            this.successMessage = "";
             this.$refs.deleteAccountModal.open();
         },
+
+        // Delete account
         async deleteAccount() {
-            if (this.isProcessing || !this.profile) {
-                return;
-            }
+            if (this.isProcessing || !this.profile) return;
 
             this.deleting = true;
             this.deleteError = "";
 
             try {
                 await userService.delete(this.profile.id);
+
                 this.accountDeleted = true;
             } catch (error) {
                 this.deleteError = error.response?.data?.message || "Unable to delete your account. Please try again.";
@@ -231,6 +225,8 @@ app.component("profile-page", {
             await this.$nextTick();
             this.$refs.deleteAccountModal?.close();
         },
+
+        // Clear session after account deletion
         handleDeleteClosed() {
             this.deleteError = "";
 

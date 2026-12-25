@@ -1,8 +1,25 @@
+/* Application theme */
+:root {
+    --app-primary: #198754;
+    --app-background: #f5f7fa;
+    --app-surface: #ffffff;
+    --app-heading: #243746;
+    --app-muted: #6c757d;
+    --app-secondary-text: #64748b;
+    --app-border: #e5e7eb;
+    --app-success-subtle: #e1f3e9;
+    --app-sidebar: #142c3c;
+    --app-sidebar-border: #36505e;
+    --app-sidebar-accent: #55d6a5;
+    --app-sidebar-width: 250px;
+    --app-card-radius: 12px;
+    --app-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* Global styling */
 body {
-    background-color: #f5f7fa;
+    background-color: var(--app-background);
     font-family: Arial, sans-serif;
-    color: #212529;
-    margin: 0;
 }
 
 h1, h2, h3 {
@@ -14,21 +31,14 @@ h1, h2, h3 {
 }
 
 /* Authentication pages */
-
 .auth-container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     padding: 30px 15px;
 }
 
 .auth-card {
-    width: 100%;
     max-width: 450px;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-card-radius);
 }
 
 .auth-card .form-control {
@@ -36,61 +46,36 @@ h1, h2, h3 {
     border-radius: 6px;
 }
 
-.auth-card .btn {
-    padding: 11px;
-    border-radius: 6px;
-    font-weight: 600;
-}
-
-.auth-card .form-label {
-    font-weight: 500;
-}
-
 .form-control:focus {
-    border-color: #198754;
+    border-color: var(--app-primary);
     box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
 }
 
-/* Application sidebar*/
-
+/* Application sidebar */
 .app-sidebar {
-    width: 250px;
+    width: var(--app-sidebar-width);
     min-height: 100vh;
     height: 100dvh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    background-color: #142c3c;
-    color: #ffffff;
+    background-color: var(--app-sidebar);
     padding: 20px 15px;
-    overflow-y: auto;
     z-index: 1040;
 }
 
 /* Sidebar branding */
-
 .sidebar-brand {
-    display: flex;
-    align-items: center;
     gap: 10px;
     padding: 10px 8px 25px;
-    border-bottom: 1px solid #36505e;
+    border-bottom: 1px solid var(--app-sidebar-border);
     font-size: 20px;
-    font-weight: 700;
-    white-space: nowrap;
 }
 
 .sidebar-brand i {
-    color: #55d6a5;
+    color: var(--app-sidebar-accent);
     font-size: 25px;
 }
 
-/* Navigation */
-
+/* Sidebar navigation */
 .sidebar-navigation {
-    flex: 1;
     padding-top: 25px;
 }
 
@@ -104,18 +89,13 @@ h1, h2, h3 {
 }
 
 .sidebar-link {
-    display: flex;
-    align-items: center;
     gap: 14px;
-    width: 100%;
     padding: 13px 15px;
     margin-bottom: 6px;
-    border: none;
     border-radius: 7px;
     background-color: transparent;
     color: #d0dce4;
     font-size: 14px;
-    text-align: left;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -128,28 +108,17 @@ h1, h2, h3 {
 
 .sidebar-link:hover {
     background-color: #254353;
-    color: #ffffff;
+    color: var(--app-surface);
 }
 
 .sidebar-link.active {
-    background-color: #198754;
-    color: #ffffff;
+    background-color: var(--app-primary);
+    color: var(--app-surface);
 }
 
 .sidebar-link:focus-visible {
-    outline: 2px solid #55d6a5;
+    outline: 2px solid var(--app-sidebar-accent);
     outline-offset: 2px;
-}
-
-/* Sidebar footer */
-
-.sidebar-footer {
-    border-top: 1px solid #36505e;
-    padding-top: 15px;
-}
-
-.logout-link:hover {
-    background-color: #842029;
 }
 
 .sidebar-link:disabled {
@@ -157,211 +126,90 @@ h1, h2, h3 {
     cursor: not-allowed;
 }
 
-/* Main application content */
+/* Sidebar footer */
+.sidebar-footer {
+    border-top: 1px solid var(--app-sidebar-border);
+    padding-top: 15px;
+}
 
+.logout-link:hover {
+    background-color: #842029;
+}
+
+/* Main application content */
 .app-main {
-    margin-left: 250px;
-    min-height: 100vh;
+    margin-left: var(--app-sidebar-width);
 }
 
 /* Application navbar */
-
 .app-navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     min-height: 75px;
     padding: 15px 25px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--app-border);
 }
 
 .navbar-page {
-    display: flex;
-    align-items: center;
     gap: 15px;
 }
 
 .navbar-actions {
-    display: flex;
-    align-items: center;
     gap: 25px;
 }
 
-/* Notifications */
-
+/* Navbar notifications */
 .navbar-notification {
-    position: relative;
-    border: none;
-    background-color: transparent;
-    color: #64748b;
+    color: var(--app-secondary-text);
     font-size: 20px;
-    padding: 8px;
     cursor: pointer;
 }
 
-.navbar-notification:hover {
-    color: #198754;
-}
-
-/* User profile */
-
+/* Navbar profile */
 .navbar-profile {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    border: none;
-    background-color: transparent;
-    padding: 0;
-    text-align: left;
     cursor: pointer;
 }
 
 .user-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 42px;
     height: 42px;
-    flex-shrink: 0;
-    border-radius: 50%;
     background-color: #d1e7dd;
-    color: #198754;
+    color: var(--app-primary);
     font-size: 15px;
-    font-weight: 700;
-}
-
-.user-details {
-    display: flex;
-    flex-direction: column;
 }
 
 .user-name {
-    color: #243746;
+    color: var(--app-heading);
     font-size: 14px;
     font-weight: 600;
 }
 
 .user-role {
-    color: #6c757d;
+    color: var(--app-muted);
     font-size: 12px;
 }
 
-.navbar-profile:hover .user-name {
-    color: #198754;
-}
-
-/* Responsive application navigation */
-
-/* Sidebar toggle */
-
+/* Responsive navigation controls */
 .sidebar-toggle {
     display: none;
-    border: none;
-    background-color: transparent;
-    color: #243746;
+    color: var(--app-heading);
     font-size: 22px;
     padding: 5px;
     cursor: pointer;
 }
 
-.sidebar-toggle:hover {
-    color: #198754;
-}
-
-/* Sidebar overlay */
-
 .sidebar-overlay {
     display: none;
 }
 
-/* Tablets and mobile devices */
-
-@media (max-width: 991.98px) {
-
-    .app-sidebar {
-        transform: translateX(-100%);
-        visibility: hidden;
-        transition: transform 0.3s ease,
-        visibility 0.3s;
-    }
-
-    .app-sidebar.sidebar-open {
-        transform: translateX(0);
-        visibility: visible;
-    }
-
-    .app-main {
-        margin-left: 0;
-    }
-
-    .sidebar-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .sidebar-overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background-color: rgba(0, 0, 0, 0.45);
-        z-index: 1035;
-    }
-
-    .app-navbar {
-        padding: 15px 20px;
-    }
-
+.navbar-notification:hover,
+.navbar-profile:hover .user-name,
+.sidebar-toggle:hover {
+    color: var(--app-primary);
 }
 
-/* Smaller mobile devices */
-
-@media (max-width: 575.98px) {
-
-    .app-navbar {
-        min-height: 65px;
-        padding: 12px 15px;
-    }
-
-    .navbar-page {
-        gap: 10px;
-        min-width: 0;
-    }
-
-    .navbar-page h5 {
-        font-size: 16px;
-    }
-
-    .navbar-actions {
-        gap: 12px;
-        flex-shrink: 0;
-    }
-
-    .user-details {
-        display: none;
-    }
-
-    .user-avatar {
-        width: 36px;
-        height: 36px;
-        font-size: 13px;
-    }
-
-    .navbar-notification {
-        font-size: 18px;
-    }
-
-    .app-main > .container-fluid {
-        padding: 15px !important;
-    }
-
-}
-
-/* Dashboard  */
-
+/* Dashboard heading */
 .dashboard-heading h2 {
-    color: #243746;
+    color: var(--app-heading);
     font-size: 26px;
     margin-bottom: 8px;
 }
@@ -370,40 +218,35 @@ h1, h2, h3 {
     font-size: 14px;
 }
 
-/* Statistics cards */
-
-.stat-card {
-    height: 100%;
+/* Shared card and panel styling */
+.stat-card,
+.dashboard-panel {
     padding: 22px;
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-card-radius);
+    box-shadow: var(--app-card-shadow);
 }
 
+/* Shared success icon colours */
+.stat-icon-green,
+.goal-empty-icon,
+.activity-empty-icon,
+.activity-type-icon {
+    background-color: var(--app-success-subtle);
+    color: var(--app-primary);
+}
+
+/* Statistics cards */
 .stat-card-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     margin-bottom: 20px;
 }
 
 .stat-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 44px;
     height: 44px;
-    flex-shrink: 0;
     border-radius: 10px;
     font-size: 20px;
-}
-
-/* Statistics card colours */
-
-.stat-icon-green {
-    background-color: #e1f3e9;
-    color: #198754;
 }
 
 .stat-icon-orange {
@@ -422,54 +265,23 @@ h1, h2, h3 {
 }
 
 .stat-label {
-    color: #64748b;
+    color: var(--app-secondary-text);
     font-size: 14px;
-    font-weight: 500;
 }
 
 .stat-value {
-    color: #243746;
+    color: var(--app-heading);
     font-size: 30px;
-    font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
 .stat-description {
-    color: #6c757d;
+    color: var(--app-muted);
     font-size: 13px;
 }
 
-/* Responsive dashboard */
-
-@media (max-width: 575.98px) {
-
-    .dashboard-heading h2 {
-        font-size: 22px;
-    }
-
-    .stat-card {
-        padding: 18px;
-    }
-
-    .stat-value {
-        font-size: 26px;
-    }
-
-}
-
 /* Dashboard panels */
-
-.dashboard-panel {
-    height: 100%;
-    padding: 22px;
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-}
-
 .dashboard-panel-header {
     display: flex;
     align-items: flex-start;
@@ -480,26 +292,19 @@ h1, h2, h3 {
 }
 
 .dashboard-panel-title {
-    color: #243746;
+    color: var(--app-heading);
     font-size: 17px;
     font-weight: 700;
     margin-bottom: 5px;
 }
 
 .dashboard-panel-description {
-    color: #6c757d;
+    color: var(--app-muted);
     font-size: 13px;
     margin-bottom: 0;
 }
 
 /* Activity chart */
-
-.chart-filters {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .chart-filters .form-select {
     width: auto;
     font-size: 13px;
@@ -507,39 +312,13 @@ h1, h2, h3 {
 }
 
 .activity-chart-container {
-    position: relative;
-    width: 100%;
     height: 300px;
 }
 
-/* Responsive chart */
-
-@media (max-width: 575.98px) {
-
-    .dashboard-panel {
-        padding: 16px;
-    }
-
-    .chart-filters {
-        width: 100%;
-    }
-
-    .chart-filters .form-select {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .activity-chart-container {
-        height: 240px;
-    }
-
-}
-
 /* Dashboard goal progress */
-
 .goal-progress-item {
     padding: 18px 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--app-border);
 }
 
 .goal-progress-item:first-child {
@@ -552,17 +331,14 @@ h1, h2, h3 {
 }
 
 .goal-progress-title {
-    color: #243746;
+    color: var(--app-heading);
     font-size: 14px;
-    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 .goal-progress-percentage {
-    color: #198754;
+    color: var(--app-primary);
     font-size: 13px;
-    font-weight: 600;
-    flex-shrink: 0;
 }
 
 .goal-progress-bar {
@@ -577,29 +353,27 @@ h1, h2, h3 {
 }
 
 .goal-progress-details {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-    color: #6c757d;
+    color: var(--app-muted);
     font-size: 12px;
 }
 
-/* Empty goal state */
-
+/* Goal empty state */
 .goal-empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
     min-height: 260px;
     padding: 20px;
 }
 
-.goal-empty-icon {
+.goal-empty-state h6 {
+    color: var(--app-heading);
+}
+
+.goal-empty-state p {
+    max-width: 230px;
+}
+
+/* Shared empty state icons */
+.goal-empty-icon,
+.activity-empty-icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -607,27 +381,10 @@ h1, h2, h3 {
     height: 65px;
     margin-bottom: 18px;
     border-radius: 50%;
-    background-color: #e1f3e9;
-    color: #198754;
     font-size: 28px;
 }
 
-.goal-empty-state h6 {
-    color: #243746;
-    font-weight: 600;
-}
-
-.goal-empty-state p {
-    max-width: 230px;
-}
-
-
 /* Activities management */
-
-.activity-table-container {
-    width: 100%;
-}
-
 .activity-table {
     font-size: 14px;
 }
@@ -635,16 +392,16 @@ h1, h2, h3 {
 .activity-table thead th {
     padding: 14px 16px;
     background-color: #f8f9fa;
-    color: #64748b;
+    color: var(--app-secondary-text);
     font-size: 13px;
     font-weight: 600;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--app-border);
     white-space: nowrap;
 }
 
 .activity-table tbody td {
     padding: 16px;
-    color: #243746;
+    color: var(--app-heading);
     border-bottom: 1px solid #eef0f3;
     white-space: nowrap;
 }
@@ -657,64 +414,98 @@ h1, h2, h3 {
     background-color: #f8fafc;
 }
 
-.activity-description {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.activity-description span {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    min-width: 120px;
-}
-
 .activity-type-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 38px;
     height: 38px;
-    flex-shrink: 0;
-    background-color: #e1f3e9;
-    color: #198754;
     border-radius: 9px;
     font-size: 16px;
 }
 
-.activity-table-footer {
-    padding: 16px 0 0;
-    border-top: 1px solid #e5e7eb;
-    color: #6c757d;
-    font-size: 13px;
+/* Tablets and mobile devices */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0.3s;
+    }
+    .app-sidebar.sidebar-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+    .app-main {
+        margin-left: 0;
+    }
+    .sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1035;
+    }
+    .app-navbar {
+        padding: 15px 20px;
+    }
 }
 
-/* Empty activity state */
-
-.activity-empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 260px;
-    padding: 30px;
-    text-align: center;
+/* Smaller mobile devices */
+@media (max-width: 575.98px) {
+    .app-navbar {
+        min-height: 65px;
+        padding: 12px 15px;
+    }
+    .navbar-page {
+        gap: 10px;
+        min-width: 0;
+    }
+    .navbar-page h5 {
+        font-size: 16px;
+    }
+    .navbar-actions {
+        gap: 12px;
+        flex-shrink: 0;
+    }
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+    .navbar-notification {
+        font-size: 18px;
+    }
+    .dashboard-heading h2 {
+        font-size: 22px;
+    }
+    .stat-card {
+        padding: 18px;
+    }
+    .stat-value {
+        font-size: 26px;
+    }
+    .dashboard-panel {
+        padding: 16px;
+    }
+    .chart-filters {
+        width: 100%;
+    }
+    .chart-filters .form-select {
+        flex: 1;
+        min-width: 0;
+    }
+    .activity-chart-container {
+        height: 240px;
+    }
 }
 
-.activity-empty-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    margin-bottom: 18px;
-    background-color: #e1f3e9;
-    color: #198754;
-    border-radius: 50%;
-    font-size: 28px;
-}
-
-.activity-empty-state h6 {
-    color: #243746;
-    font-weight: 600;
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .app-sidebar,
+    .sidebar-link,
+    .goal-progress-bar .progress-bar {
+        transition: none;
+    }
 }
