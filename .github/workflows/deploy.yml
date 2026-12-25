@@ -34,7 +34,7 @@ jobs:
           OPENSHIFT_API_URL: ${{ secrets.OPENSHIFT_API_URL }}
           OPENSHIFT_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
         run: |
-          oc login "$OPENSHIFT_API_URL" --token="$OPENSHIFT_TOKEN"
+          oc login "$OPENSHIFT_API_URL" --token="$OPENSHIFT_TOKEN" --insecure-skip-tls-verify=true
 
       - name: Set OpenShift project
         run: |
