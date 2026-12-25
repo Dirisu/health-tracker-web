@@ -1,0 +1,97 @@
+name: Build and Deploy Frontend to OpenShift
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare frontend files
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+          cp -R assets components js views dist/
+
+      - name: OpenShift Client Installer
+        uses: redhat-actions/openshift-tools-installer@v1
+        with:
+          oc: '4'
+
+      - name: Verify OpenShift CLI installation
+        run: oc version --client
+
+      - name: Log in to OpenShift
+        env:
+          OPENSHIFT_API_URL: ${{ secrets.OPENSHIFT_API_URL }}
+          OPENSHIFT_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+        run: |
+          oc login "$OPENSHIFT_API_URL" --token="$OPENSHIFT_TOKEN"
+
+      - name: Set OpenShift project
+        run: |
+          oc project agile-26-marvellous-dirisu
+
+      - name: Create frontend build configuration if required
+        run: |
+          if [ -z "$(oc get buildconfig health-tracker-web --ignore-not-found -o name)" ]; then
+            oc new-build \
+              --binary \
+              --strategy=source \
+              --image-stream=openshift/nginx:1.24 \
+              --name=health-tracker-web
+          fi
+
+      - name: Build frontend application
+        run: |
+          oc start-build health-tracker-web \
+            --from-dir=dist/ \
+            --follow \
+            --wait
+
+      - name: Deploy frontend application
+        run: |
+          IMAGE=$(oc get istag health-tracker-web:latest \
+            -o jsonpath='{.image.dockerImageReference}')
+
+          if [ -z "$(oc get deployment health-tracker-web --ignore-not-found -o name)" ]; then
+            oc create deployment health-tracker-web \
+              --image="$IMAGE" \
+              --port=8080
+          else
+            oc set image deployment/health-tracker-web \
+              health-tracker-web="$IMAGE"
+          fi
+
+      - name: Create frontend service if required
+        run: |
+          if [ -z "$(oc get service health-tracker-web --ignore-not-found -o name)" ]; then
+            oc expose deployment health-tracker-web \
+              --port=8080 \
+              --target-port=8080
+          fi
+
+      - name: Create HTTPS route if required
+        run: |
+          if [ -z "$(oc get route health-tracker-web --ignore-not-found -o name)" ]; then
+            oc create route edge health-tracker-web \
+              --service=health-tracker-web \
+              --insecure-policy=Redirect
+          fi
+
+      - name: Check deployment status
+        run: |
+          oc rollout status deployment/health-tracker-web \
+            --timeout=300s
+
+      - name: Display frontend URL
+        run: |
+          oc get route health-tracker-web
