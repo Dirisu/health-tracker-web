@@ -65,6 +65,8 @@
             <goals-page v-else-if="currentPage === 'goals'"></goals-page>
             <!-- Challenges page -->
             <challenges-page v-else-if="currentPage === 'challenges'"></challenges-page>
+            <!-- Notifications page -->
+            <notifications-page v-else-if="currentPage === 'notifications'"></notifications-page>
 
             <!-- Temporary page placeholders -->
             <div v-else class="card shadow-sm mt-4">
@@ -96,9 +98,11 @@
 <script src="js/services/activity-service.js"></script>
 <script src="js/services/goal-service.js"></script>
 <script src="js/services/challenge-service.js"></script>
+<script src="js/services/notification-service.js"></script>
 
 <!-- Shared state -->
 <script src="js/state/auth-state.js"></script>
+<script src="js/state/notification-state.js"></script>
 
 <!-- Vue application -->
 <script src="js/app.js"></script>
@@ -120,6 +124,7 @@
 <script src="components/challenge-participants.js"></script>
 <script src="components/challenge-leaderboard.js"></script>
 <script src="components/challenge-details-modal.js"></script>
+<script src="components/notification-item.js"></script>
 
 <!-- Views -->
 <script src="views/register-page.js"></script>
@@ -128,7 +133,7 @@
 <script src="views/activities-page.js"></script>
 <script src="views/goals-page.js"></script>
 <script src="views/challenges-page.js"></script>
-
+<script src="views/notifications-page.js"></script>
 
 <!-- Mount application -->
 <script src="js/main.js"></script>

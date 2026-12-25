@@ -1,91 +1,55 @@
 app.component("app-navbar", {
-
     template: `
         <header class="app-navbar">
-
             <!-- Current page title -->
             <div class="navbar-page">
-                <button type="button" 
-                        class="sidebar-toggle"
-                        aria-label="Toggle navigation menu"
-                        aria-controls="app-sidebar"
-                        :aria-expanded="sidebarOpen"
-                        @click="$emit('toggle-sidebar')">      
-                    <i class="fa-solid fa-bars"></i>       
+                <button type="button" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-controls="app-sidebar" :aria-expanded="sidebarOpen" @click="$emit('toggle-sidebar')">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
-
-                <h5 class="mb-0 fw-bold">
-                    {{ pageTitle }}
-                </h5>
-
-            </div>         
+                <h5 class="mb-0 fw-bold">{{ pageTitle }}</h5>
+            </div>
 
             <!-- Navbar actions -->
             <div class="navbar-actions">
-
                 <!-- Notifications -->
-                <button type="button"
-                        class="navbar-notification"
-                        aria-label="Notifications"
-                        @click="$emit('navigate', 'notifications')">
-
+                <button type="button" class="navbar-notification position-relative" :aria-label="notificationLabel" @click="$emit('navigate', 'notifications')">
                     <i class="fa-solid fa-bell"></i>
-
+                    <span v-if="unreadCount > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ unreadCount > 99 ? "99+" : unreadCount }}
+                    </span>
                 </button>
 
                 <!-- User profile -->
-                <button type="button"
-                        class="navbar-profile"
-                        @click="$emit('navigate', 'profile')">
-
-                    <div class="user-avatar">
-                        {{ userInitials }}
-                    </div>
-
+                <button type="button" class="navbar-profile" @click="$emit('navigate', 'profile')">
+                    <div class="user-avatar">{{ userInitials }}</div>
                     <div class="user-details">
-
-                        <span class="user-name">
-                            {{ user.name }}
-                        </span>
-
-                        <span class="user-role">
-                            My account
-                        </span>
-
+                        <span class="user-name">{{ user.name }}</span>
+                        <span class="user-role">My account</span>
                     </div>
-
                 </button>
-
             </div>
-
         </header>
     `,
 
     props: {
-
         currentPage: {
             type: String,
             required: true
         },
-
         user: {
             type: Object,
             required: true
         },
-
         sidebarOpen: {
             type: Boolean,
             default: false
         }
-
     },
 
     emits: ["navigate", "toggle-sidebar"],
 
     computed: {
-
         pageTitle() {
-
             const titles = {
                 dashboard: "Dashboard",
                 activities: "Activities",
@@ -97,9 +61,7 @@ app.component("app-navbar", {
 
             return titles[this.currentPage] || "Health Tracker";
         },
-
         userInitials() {
-
             const names = this.user.name.trim().split(/\s+/);
 
             return names
@@ -107,8 +69,12 @@ app.component("app-navbar", {
                 .map(name => name.charAt(0))
                 .join("")
                 .toUpperCase();
+        },
+        unreadCount() {
+            return notificationState.unreadCount;
+        },
+        notificationLabel() {
+            return `Notifications, ${this.unreadCount} unread`;
         }
-
     }
-
 });
