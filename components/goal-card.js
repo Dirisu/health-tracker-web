@@ -2,27 +2,37 @@ app.component("goal-card", {
     template: `
         <div class="card border rounded-3 h-100">
             <div class="card-body p-3 p-lg-4">
+
                 <!-- Goal heading -->
                 <div class="d-flex align-items-start gap-3 mb-4">
                     <div class="rounded-3 p-3 flex-shrink-0" :class="typeColor">
                         <i :class="typeIcon" class="fs-5"></i>
                     </div>
+
                     <div class="flex-grow-1">
-                        <h6 class="fw-semibold text-break mb-1">{{ goal.title }}</h6>
+                        <h6 class="fw-semibold text-break mb-1">
+                            {{ goal.title }}
+                        </h6>
                         <small class="text-muted">{{ typeLabel }}</small>
                     </div>
-                    <span class="badge rounded-pill" :class="statusClass">{{ statusLabel }}</span>
+
+                    <span class="badge rounded-pill" :class="statusClass">
+                        {{ statusLabel }}
+                    </span>
                 </div>
 
                 <!-- Goal progress -->
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                     <span class="text-muted small">
-                        {{ formatNumber(progress.currentValue) }} / {{ formatNumber(goal.targetValue) }} {{ unit }}
+                        {{ formatNumber(progress.currentValue) }} /
+                        {{ formatNumber(goal.targetValue) }} {{ unit }}
                     </span>
+
                     <span class="fw-semibold" :class="percentageClass">
                         {{ formatNumber(progress.percentage) }}%
                     </span>
                 </div>
+
                 <div class="progress"
                      role="progressbar"
                      :aria-label="goal.title + ' progress'"
@@ -31,16 +41,41 @@ app.component("goal-card", {
                      aria-valuemax="100">
                     <div class="progress-bar"
                          :class="progressClass"
-                         :style="{width: progressWidth + '%'}">
+                         :style="{ width: progressWidth + '%' }">
                     </div>
                 </div>
+
+                <!-- Advanced progress summary -->
+                <div v-if="Number.isFinite(progress.remainingTarget)"
+                     class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 small">
+
+                    <span class="text-muted">
+                        {{ formatNumber(progress.remainingTarget) }}
+                        {{ unit }} remaining
+                    </span>
+
+                    <span v-if="progress.status === 'IN_PROGRESS' && typeof progress.onTrack === 'boolean'"
+                          class="fw-semibold"
+                          :class="progress.onTrack ? 'text-success' : 'text-warning-emphasis'">
+                        {{ progress.onTrack ? 'On track' : 'Behind schedule' }}
+                    </span>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-success btn-sm w-100 mt-3"
+                        @click="$emit('view-progress', goal)">
+                    <i class="fa-solid fa-chart-line me-1" aria-hidden="true"></i>
+                    View progress
+                </button>
 
                 <!-- Goal dates and actions -->
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 border-top pt-3 mt-4">
                     <div class="text-muted small">
                         <i class="fa-solid fa-calendar-days me-1"></i>
-                        {{ formatDate(goal.startDate) }} &ndash; {{ formatDate(goal.endDate) }}
+                        {{ formatDate(goal.startDate) }} &ndash;
+                        {{ formatDate(goal.endDate) }}
                     </div>
+
                     <div class="d-flex gap-2">
                         <button type="button"
                                 class="btn btn-outline-success btn-sm"
@@ -49,6 +84,7 @@ app.component("goal-card", {
                                 @click="$emit('edit', goal)">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
+
                         <button type="button"
                                 class="btn btn-outline-danger btn-sm"
                                 title="Delete goal"
@@ -73,7 +109,7 @@ app.component("goal-card", {
         }
     },
 
-    emits: ["edit", "delete"],
+    emits: ["edit", "delete", "view-progress"],
 
     computed: {
         typeLabel() {
@@ -179,7 +215,10 @@ app.component("goal-card", {
         },
 
         progressWidth() {
-            return Math.min(100, Math.max(0, Number(this.progress.percentage)));
+            return Math.min(
+                100,
+                Math.max(0, Number(this.progress.percentage))
+            );
         }
     },
 
